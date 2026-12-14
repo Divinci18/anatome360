@@ -1,0 +1,44 @@
+{
+ "zanatomy_male": {
+  "anatomy": "zanatomy",
+  "sex": "male",
+  "parts": 2898,
+  "triangles": 1080758,
+  "bytes": 7564236
+ },
+ "builtin_female": {
+  "anatomy": "builtin",
+  "sex": "female",
+  "parts": 264,
+  "triangles": 331427,
+  "bytes": 1352800
+ },
+ "builtin_male": {
+  "anatomy": "builtin",
+  "sex": "male",
+  "parts": 260,
+  "triangles": 317763,
+  "bytes": 1303832
+ },
+ "hra_female": {
+  "anatomy": "hra",
+  "sex": "female",
+  "parts": 1432,
+  "triangles": 879860,
+  "bytes": 5785344
+ },
+ "hra_male": {
+  "anatomy": "hra",
+  "sex": "male",
+  "parts": 1397,
+  "triangles": 809743,
+  "bytes": 5445564
+ },
+ "zanatomy_female": {
+  "anatomy": "zanatomy",
+  "sex": "female",
+  "parts": 3016,
+  "triangles": 1277106,
+  "bytes": 9161160
+ }
+}

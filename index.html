@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f1720">
+  <meta name="description" content="anatome360: a 3D human anatomy viewer for phones and computers. Educational use only.">
+  <title>anatome360</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='7' r='5' fill='%2365c7e8'/%3E%3Cpath d='M9 14h14l-2 10h-3l-1 7h-2l-1-7h-3z' fill='%2365c7e8'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DTc6C9kw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dh8_noHY.css">
+</head>
+<body>
+  <canvas id="view" aria-label="3D body. Drag to turn, pinch to zoom, two fingers to move, tap a part to name it."></canvas>
+
+  <header class="top">
+    <div class="brand">anatome<b>360</b></div>
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="Search parts" autocomplete="off" enterkeyhint="search" aria-label="Search parts">
+      <ul id="results" role="listbox" hidden></ul>
+    </div>
+  </header>
+
+  <div id="loading" class="loading" hidden>
+    <div class="bar"><i></i></div><span>Loading…</span>
+  </div>
+
+  <section id="info" class="card" hidden aria-live="polite">
+    <div class="path" id="info-path"></div>
+    <h2 id="info-name"></h2>
+    <div class="meta" id="info-meta"></div>
+    <div class="row">
+      <button id="btn-hide">Hide</button>
+      <button id="btn-only">Show only this</button>
+      <button id="btn-close" aria-label="Close">✕</button>
+    </div>
+  </section>
+
+  <button id="btn-showall" class="chip" hidden>Show everything</button>
+
+  <div class="credit-line" id="credit-line"></div>
+
+  <nav class="toolbar">
+    <button data-sheet="layers"><span class="ico">◧</span>Layers</button>
+    <button data-sheet="body"><span class="ico">⚇</span>Body</button>
+    <button data-sheet="views"><span class="ico">⟲</span>Views</button>
+    <button data-sheet="about"><span class="ico">ⓘ</span>About</button>
+  </nav>
+
+  <section class="sheet" id="sheet-layers" hidden>
+    <h3>Layers</h3>
+    <div id="layer-list"></div>
+  </section>
+
+  <section class="sheet" id="sheet-body" hidden>
+    <h3>Body</h3>
+    <div class="seg" id="anatomy-choice"></div>
+    <div class="seg" id="sex-choice"></div>
+    <p class="note" id="body-note"></p>
+  </section>
+
+  <section class="sheet" id="sheet-views" hidden>
+    <h3>Views</h3>
+    <div class="seg" id="view-choice">
+      <button data-view="front">Front</button><button data-view="back">Back</button>
+      <button data-view="left">Body's left</button><button data-view="right">Body's right</button>
+    </div>
+    <p class="note">Drag to turn · pinch to zoom · two fingers to move.<br>On a computer: drag, scroll wheel, right-drag.</p>
+  </section>
+
+  <section class="sheet about" id="sheet-about" hidden>
+    <h3>About anatome360</h3>
+    <p class="warn" id="disclaimer"></p>
+    <p>A 3D anatomy viewer for learning. The bodies come from open scientific datasets, credited below.</p>
+    <h4>Data credits</h4>
+    <div id="credits"></div>
+    <h4>Licences of the model files</h4>
+    <p>The 3D model files on this site that contain Z-Anatomy (<code>zanatomy_male.glb</code>,
+      <code>zanatomy_female.glb</code>) are adapted works and are shared under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>:
+      you may copy and adapt them if you give credit and share your changes under the same licence.
+      The NIH atlas bodies use the CC BY 4.0 data credited above; the simple body is anatome360's own.</p>
+    <p>The anatome360 viewer code is © anatome360, all rights reserved. It uses
+      <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (MIT licence, © three.js authors) and
+      meshoptimizer (MIT licence, © Arseny Kapoulkine).</p>
+    <h4>Privacy</h4>
+    <p>No accounts, no cookies, no analytics, no adverts. Nothing you do here is sent anywhere. The site is hosted
+      on GitHub Pages, which records visitors' IP addresses for security
+      (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>).</p>
+  </section>
+
+</body>
+</html>
