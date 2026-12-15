@@ -24,9 +24,11 @@ Use of these files does not imply endorsement by any of the creators below.
   Z-Anatomy is based on BodyParts3D, © The Database Center for Life Science (DBCLS); brain models from Brainder and white matter from the University of Washington; cranial nerves from the University of Dundee (CAHID), CC BY 4.0. The NonCommercial inner-ear (University of Dundee) and kidney (Lissie Cowley) models are not used. Use does not imply endorsement by the creators.
   Changes: Exported from the Z-Anatomy Blender file: label, insertion-area and region objects left out; vessels and nerves turned into tubes; inner ear and kidney left out; converted to millimetres; grouped into body systems and layers; coloured by tissue. For the female body, moved into the NIH atlas female body (following how BodyParts3D is fitted to it), male-only parts left out. For this website the models were also simplified (fewer triangles) and compressed.
 
-## The viewer
+## The viewer and the simulations
 
-The viewer code (`index.html`, `assets/`) is © anatome360, all rights reserved. It includes
+The condition simulations and region data (`data/anatome.json`) and the viewer code (`index.html`,
+`assets/`) are © anatome360, all rights reserved. ICD-10 codes link to the World Health Organization's ICD-10
+browser; anatome360 is not affiliated with WHO. The viewer includes
 [three.js](https://threejs.org/) (MIT licence, © 2010-2026 three.js authors) and the meshoptimizer decoder
 (MIT licence, © 2016-2026 Arseny Kapoulkine).
 

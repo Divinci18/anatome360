@@ -3,91 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#0f1720">
-  <meta name="description" content="anatome360: a 3D human anatomy viewer for phones and computers. Educational use only.">
+  <meta name="theme-color" content="#21262f">
+  <meta name="description" content="anatome360: a 3D human anatomy viewer for phones and computers, with condition simulations. Educational use only.">
   <title>anatome360</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='7' r='5' fill='%2365c7e8'/%3E%3Cpath d='M9 14h14l-2 10h-3l-1 7h-2l-1-7h-3z' fill='%2365c7e8'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-DTc6C9kw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dh8_noHY.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232a38'/%3E%3Ccircle cx='16' cy='8' r='3.4' fill='%23cfd6e0'/%3E%3Cpath d='M11 12.5h10l-1.6 8.5h-2.2l-.5 7h-1.4l-.5-7h-2.2z' fill='%23cfd6e0'/%3E%3Cellipse cx='16' cy='17' rx='12' ry='3.2' fill='none' stroke='%2322b8cf' stroke-width='1.6'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-e0-TaYbc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BINVLVaY.css">
 </head>
 <body>
-  <canvas id="view" aria-label="3D body. Drag to turn, pinch to zoom, two fingers to move, tap a part to name it."></canvas>
-
-  <header class="top">
-    <div class="brand">anatome<b>360</b></div>
-    <div class="searchbox">
-      <input id="search" type="search" placeholder="Search parts" autocomplete="off" enterkeyhint="search" aria-label="Search parts">
-      <ul id="results" role="listbox" hidden></ul>
+  <!-- loading page: the app's splash (logo floating on a soft glow, thin progress line) -->
+  <div id="splash" role="status" aria-live="polite">
+    <div class="splash-glow">
+      <svg class="mark" viewBox="0 0 150 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6e0"/><stop offset="1" stop-color="#b9c0ca"/></linearGradient>
+          <clipPath id="lefthalf"><rect x="0" y="0" width="75" height="190"/></clipPath>
+          <clipPath id="righthalf"><rect x="75" y="0" width="75" height="190"/></clipPath>
+          <g id="figure">
+            <ellipse cx="75" cy="30" rx="12.5" ry="13.5"/>
+            <rect x="69.5" y="41" width="11" height="9" rx="3"/>
+            <path d="M60 48 Q50 48 50 57 L57 96 Q58 103 65 103 L85 103 Q92 103 93 96 L100 57 Q100 48 90 48 Z"/>
+            <rect x="57" y="90" width="36" height="20" rx="9"/>
+            <path d="M47.6 52.9 L42.4 104.8" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M102.4 52.9 L107.6 104.8" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M65.5 105 L64.5 162" stroke-width="13" stroke-linecap="round"/>
+            <path d="M84.5 105 L85.5 162" stroke-width="13" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <path d="M9 94 A66 17 0 0 1 141 94" fill="none" stroke="#22b8cf" stroke-opacity="0.4" stroke-width="3.2" stroke-linecap="round"/>
+        <g clip-path="url(#lefthalf)"><use href="#figure" fill="url(#fig)" stroke="#cfd6e0" stroke-width="1.6"/></g>
+        <g clip-path="url(#righthalf)">
+          <use href="#figure" fill="#cfd6e0" fill-opacity="0.18" stroke="#cfd6e0" stroke-width="1.6"/>
+          <g fill="none" stroke="#22b8cf" stroke-width="1.8" stroke-linecap="round">
+            <path d="M78.5 45 L78.5 99"/><path d="M101 59 L105 98"/><path d="M85 108 L85.5 158"/>
+            <path d="M76 57 q10 -3 16 2"/><path d="M76 63.5 q10 -3 16 2"/><path d="M76 70 q10 -3 16 2"/><path d="M76 76.5 q10 -3 15 2"/>
+            <path d="M78 23 a8 8.5 0 0 1 0 17"/>
+          </g>
+          <circle cx="83" cy="67" r="3.6" fill="#ff6b6b"/>
+        </g>
+        <path d="M14 99 A66 17 0 0 0 133 102" fill="none" stroke="#22b8cf" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M141 92 L131 98 L135 106 Z" fill="#22b8cf"/>
+      </svg>
+      <div class="splash-text">
+        <div class="wordmark">anatome<b>360</b></div>
+        <div class="tagline">own your health</div>
+        <div class="splash-bar"><i></i></div>
+        <div class="splash-msg">Starting…</div>
+      </div>
     </div>
-  </header>
-
-  <div id="loading" class="loading" hidden>
-    <div class="bar"><i></i></div><span>Loading…</span>
   </div>
 
-  <section id="info" class="card" hidden aria-live="polite">
-    <div class="path" id="info-path"></div>
-    <h2 id="info-name"></h2>
-    <div class="meta" id="info-meta"></div>
-    <div class="row">
-      <button id="btn-hide">Hide</button>
-      <button id="btn-only">Show only this</button>
-      <button id="btn-close" aria-label="Close">✕</button>
-    </div>
-  </section>
+  <div class="app" id="app">
+    <nav class="menubar" id="menubar">
+      <button class="mob dock-toggle" data-dock="left" aria-label="Layers and search panel">☰</button>
+      <div class="menus" id="menus"></div>
+      <button class="mob dock-toggle" data-dock="right" aria-label="Information panel">ⓘ</button>
+    </nav>
 
-  <button id="btn-showall" class="chip" hidden>Show everything</button>
+    <aside class="dock left" id="dock-left" aria-label="Layers and search">
+      <div class="dock-title">Layers and search <button class="dock-close mob" data-dock="left" aria-label="Close">✕</button></div>
+      <div class="dock-body">
+        <label class="row">Show: <select id="panel-mode">
+          <option value="all">Everything</option><option value="learn">Learn anatomy</option><option value="simulate">Simulate conditions</option>
+        </select></label>
 
-  <div class="credit-line" id="credit-line"></div>
+        <section class="sec" data-sec="body"><h4>Body model</h4>
+          <label class="row">Sex: <select id="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+          <label class="row">Anatomy: <select id="anatomy"></select></label>
+          <p class="note" id="body-note"></p>
+        </section>
 
-  <nav class="toolbar">
-    <button data-sheet="layers"><span class="ico">◧</span>Layers</button>
-    <button data-sheet="body"><span class="ico">⚇</span>Body</button>
-    <button data-sheet="views"><span class="ico">⟲</span>Views</button>
-    <button data-sheet="about"><span class="ico">ⓘ</span>About</button>
-  </nav>
+        <section class="sec" data-sec="simulate"><h4>Simulate a condition</h4>
+          <select id="sim-cond" aria-label="Condition"></select>
+          <label class="row" id="sim-opt-row" hidden><span id="sim-opt-label">Type</span><select id="sim-opt"></select></label>
+          <div class="row sev"><span id="sim-sev-name">Moderate</span><input type="range" id="sim-sev" min="10" max="100" value="65" aria-label="Severity"></div>
+          <div class="row btns"><button id="sim-go">Simulate</button><button id="sim-clear" disabled>Clear</button></div>
+          <p class="note" id="sim-active">No simulation running.</p>
+        </section>
 
-  <section class="sheet" id="sheet-layers" hidden>
-    <h3>Layers</h3>
-    <div id="layer-list"></div>
-  </section>
+        <section class="sec" data-sec="systems"><h4>Body systems</h4>
+          <label class="chk"><input type="checkbox" id="sys-all" checked> Select all / deselect all</label>
+          <div id="systems"></div>
+        </section>
 
-  <section class="sheet" id="sheet-body" hidden>
-    <h3>Body</h3>
-    <div class="seg" id="anatomy-choice"></div>
-    <div class="seg" id="sex-choice"></div>
-    <p class="note" id="body-note"></p>
-  </section>
+        <section class="sec" data-sec="layers"><h4>Layers</h4>
+          <div id="layers"></div>
+        </section>
 
-  <section class="sheet" id="sheet-views" hidden>
-    <h3>Views</h3>
-    <div class="seg" id="view-choice">
-      <button data-view="front">Front</button><button data-view="back">Back</button>
-      <button data-view="left">Body's left</button><button data-view="right">Body's right</button>
-    </div>
-    <p class="note">Drag to turn · pinch to zoom · two fingers to move.<br>On a computer: drag, scroll wheel, right-drag.</p>
-  </section>
+        <section class="sec" data-sec="view"><h4>View</h4>
+          <div class="seg" id="views">
+            <button data-view="-Y">Front</button><button data-view="Y">Back</button>
+            <button data-view="X">Left</button><button data-view="-X">Right</button><button data-view="Z">Top</button>
+          </div>
+        </section>
+      </div>
+    </aside>
 
-  <section class="sheet about" id="sheet-about" hidden>
-    <h3>About anatome360</h3>
-    <p class="warn" id="disclaimer"></p>
-    <p>A 3D anatomy viewer for learning. The bodies come from open scientific datasets, credited below.</p>
-    <h4>Data credits</h4>
-    <div id="credits"></div>
-    <h4>Licences of the model files</h4>
-    <p>The 3D model files on this site that contain Z-Anatomy (<code>zanatomy_male.glb</code>,
-      <code>zanatomy_female.glb</code>) are adapted works and are shared under
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>:
-      you may copy and adapt them if you give credit and share your changes under the same licence.
-      The NIH atlas bodies use the CC BY 4.0 data credited above; the simple body is anatome360's own.</p>
-    <p>The anatome360 viewer code is © anatome360, all rights reserved. It uses
-      <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (MIT licence, © three.js authors) and
-      meshoptimizer (MIT licence, © Arseny Kapoulkine).</p>
-    <h4>Privacy</h4>
-    <p>No accounts, no cookies, no analytics, no adverts. Nothing you do here is sent anywhere. The site is hosted
-      on GitHub Pages, which records visitors' IP addresses for security
-      (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>).</p>
-  </section>
+    <main class="centre">
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="Search the body or ICD-10 — pancreas, left ventricle, I20, angina…" autocomplete="off" enterkeyhint="search" aria-label="Search the body or ICD-10">
+        <ul id="results" role="listbox" hidden></ul>
+      </div>
+      <div class="viewport" id="viewport">
+        <canvas id="view" aria-label="3D body. Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move, tap or click a part to name it."></canvas>
+        <div class="scalebar" id="scalebar"><b id="scale-label">20 cm</b><i id="scale-line"></i><small id="scale-note"></small></div>
+        <div class="credit-line" id="credit-line"></div>
+        <div id="loading" class="loading" hidden><div class="bar"><i></i></div><span>Loading…</span></div>
+        <div id="pick-hint" class="pick-hint" hidden></div>
+        <section id="mini" class="mini" hidden aria-live="polite">
+          <div class="path" id="mini-path"></div>
+          <b id="mini-name"></b>
+          <div class="row"><button id="mini-more">Details</button><button id="mini-hide">Hide</button><button id="mini-close" aria-label="Close">✕</button></div>
+        </section>
+        <button id="btn-showall" class="chip" hidden>Show everything</button>
+      </div>
+    </main>
 
+    <aside class="dock right" id="dock-right" aria-label="Information and structures">
+      <div class="dock-title">Information <button class="dock-close mob" data-dock="right" aria-label="Close">✕</button></div>
+      <div class="dock-body info" id="info"></div>
+      <div class="tabs"><button class="on" data-tab="structures">Structures</button></div>
+      <div class="dock-title sub">Structures</div>
+      <div class="structures">
+        <input id="tree-filter" type="search" placeholder="Filter structures…" aria-label="Filter structures">
+        <label class="chk"><input type="checkbox" id="tree-all" checked> Select all / deselect all</label>
+        <div id="tree" role="tree"></div>
+        <div class="tree-hint">Tick to show/hide · click to select · double-click to zoom</div>
+      </div>
+    </aside>
+
+    <footer class="status" id="status">Click to select · double-click to zoom in · Alt+click to look behind</footer>
+    <div class="scrim" id="scrim"></div>
+  </div>
+
 </body>
 </html>
