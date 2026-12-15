@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#21262f">
   <meta name="description" content="anatome360: a 3D human anatomy viewer for phones and computers, with condition simulations. Educational use only.">
   <title>anatome360</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232a38'/%3E%3Ccircle cx='16' cy='8' r='3.4' fill='%23cfd6e0'/%3E%3Cpath d='M11 12.5h10l-1.6 8.5h-2.2l-.5 7h-1.4l-.5-7h-2.2z' fill='%23cfd6e0'/%3E%3Cellipse cx='16' cy='17' rx='12' ry='3.2' fill='none' stroke='%2322b8cf' stroke-width='1.6'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-CqAPbiQi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DWSSScD6.css">
+  <script type="module" crossorigin src="./assets/index-BADR7T7e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DPv4e70g.css">
 </head>
 <body>
   <!-- loading page: the app's splash (logo floating on a soft glow, thin progress line) -->
@@ -64,7 +65,7 @@
       <div class="dock-title">Layers and search <button class="dock-close mob" data-dock="left" aria-label="Close">✕</button></div>
       <div class="dock-body">
         <label class="row">Show: <select id="panel-mode">
-          <option value="all">Everything</option><option value="learn">Learn anatomy</option><option value="simulate">Simulate conditions</option>
+          <option value="all">Everything</option><option value="learn">Learn anatomy</option><option value="simulate">Simulate conditions</option><option value="health">My health (results)</option>
         </select></label>
 
         <section class="sec" data-sec="body"><h4>Body model</h4>
@@ -79,6 +80,14 @@
           <div class="row sev"><span id="sim-sev-name">Moderate</span><input type="range" id="sim-sev" min="10" max="100" value="65" aria-label="Severity"></div>
           <div class="row btns"><button id="sim-go">Simulate</button><button id="sim-clear" disabled>Clear</button></div>
           <p class="note" id="sim-active">No simulation running.</p>
+        </section>
+
+        <section class="sec" data-sec="results"><h4>My results</h4>
+          <p class="note" id="res-summary"></p>
+          <div class="row btns res-btns"><button data-res="page" id="res-view">View</button><button data-res="add:blood">Blood tests</button><button data-res="add:dexa">DEXA</button></div>
+          <div class="row btns res-btns"><button data-res="add:biopsy">Biopsy</button><button data-res="pdf">Import PDF…</button><button data-res="open">Open file…</button></div>
+          <label class="row"><input type="checkbox" id="res-show" checked> Show on the body</label>
+          <p class="note">🔒 Read in this tab only. Nothing is uploaded or kept; <a href="#" data-res="save" id="res-save">save to a file</a> to keep them.</p>
         </section>
 
         <section class="sec" data-sec="systems"><h4>Body systems</h4>

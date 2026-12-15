@@ -30,9 +30,17 @@ The condition simulations and region data (`data/anatome.json`) and the viewer c
 `assets/`) are © anatome360, all rights reserved. ICD-10 codes link to the World Health Organization's ICD-10
 browser; anatome360 is not affiliated with WHO. The viewer includes
 [three.js](https://threejs.org/) (MIT licence, © 2010-2026 three.js authors) and the meshoptimizer decoder
-(MIT licence, © 2016-2026 Arseny Kapoulkine).
+(MIT licence, © 2016-2026 Arseny Kapoulkine). Reading PDF reports uses
+[pdf.js](https://mozilla.github.io/pdf.js/) (Apache License 2.0, © Mozilla Foundation and contributors; licence
+text: https://www.apache.org/licenses/LICENSE-2.0), loaded only when someone imports a PDF; it is unmodified.
 
 ## Privacy
 
 No accounts, no cookies, no analytics. GitHub Pages records visitors' IP addresses for security; see GitHub's
 privacy statement.
+
+**Your results ("My results") never leave your device.** Blood and urine tests, biopsy reports, DEXA results and
+any report PDF you open are read inside your browser tab only. The site has no server to send them to, and its
+security policy (`connect-src 'self'`) stops the page from contacting any other site. Nothing is stored:
+closing or reloading the page forgets them. If you choose *Save to a file*, the file is written to your own
+device (not encrypted; keep it private) and only you can open it again.
