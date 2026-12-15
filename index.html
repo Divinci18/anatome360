@@ -8,8 +8,8 @@
   <meta name="description" content="anatome360: a 3D human anatomy viewer for phones and computers, with condition simulations. Educational use only.">
   <title>anatome360</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232a38'/%3E%3Ccircle cx='16' cy='8' r='3.4' fill='%23cfd6e0'/%3E%3Cpath d='M11 12.5h10l-1.6 8.5h-2.2l-.5 7h-1.4l-.5-7h-2.2z' fill='%23cfd6e0'/%3E%3Cellipse cx='16' cy='17' rx='12' ry='3.2' fill='none' stroke='%2322b8cf' stroke-width='1.6'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-C3fX0ekp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-O87fzrb-.css">
+  <script type="module" crossorigin src="./assets/index-D-4YZfkS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNTsY1yG.css">
 </head>
 <body>
   <!-- loading page: the app's splash (logo floating on a soft glow, thin progress line) -->
@@ -62,16 +62,18 @@
       <button class="mob dock-toggle" data-dock="right" aria-label="Information panel">ⓘ</button>
     </nav>
 
-    <aside class="dock left" id="dock-left" aria-label="Layers and search">
-      <div class="dock-title">Layers and search <button class="dock-close mob" data-dock="left" aria-label="Close">✕</button></div>
+    <aside class="dock left" id="dock-left" aria-label="Controls">
+      <div class="dock-title mob">Controls <button class="dock-close" data-dock="left" aria-label="Close">✕</button></div>
+      <div class="ptabs" role="tablist" aria-label="What to show">
+        <button role="tab" data-mode="learn" class="on" aria-selected="true">Body</button>
+        <button role="tab" data-mode="simulate" aria-selected="false">Simulate</button>
+        <button role="tab" data-mode="health" aria-selected="false">My results</button>
+      </div>
       <div class="dock-body">
-        <label class="row">Show: <select id="panel-mode">
-          <option value="all">Everything</option><option value="learn">Learn anatomy</option><option value="simulate">Simulate conditions</option><option value="health">My health (results)</option>
-        </select></label>
 
-        <section class="sec" data-sec="body"><h4>Body model</h4>
-          <label class="row">Sex: <select id="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
-          <label class="row">Anatomy: <select id="anatomy"></select></label>
+        <section class="sec" data-sec="body"><h4>Body</h4>
+          <label class="row"><span class="lbl">Sex</span><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+          <label class="row"><span class="lbl">Model</span><select id="anatomy"></select></label>
           <p class="note" id="body-note"></p>
         </section>
 
@@ -79,20 +81,26 @@
           <select id="sim-cond" aria-label="Condition"></select>
           <label class="row" id="sim-opt-row" hidden><span id="sim-opt-label">Type</span><select id="sim-opt"></select></label>
           <div class="row sev"><span id="sim-sev-name">Moderate</span><input type="range" id="sim-sev" min="10" max="100" value="65" aria-label="Severity"></div>
-          <div class="row btns"><button id="sim-go">Simulate</button><button id="sim-clear" disabled>Clear</button></div>
+          <div class="row btns"><button id="sim-go" class="primary">Simulate</button><button id="sim-clear" disabled>Clear</button></div>
           <p class="note" id="sim-active">No simulation running.</p>
         </section>
 
         <section class="sec" data-sec="results"><h4>My results</h4>
           <p class="note" id="res-summary"></p>
-          <div class="row btns res-btns"><button data-res="page" id="res-view">View</button><button data-res="add:blood">Blood tests</button><button data-res="add:dexa">DEXA</button></div>
-          <div class="row btns res-btns"><button data-res="add:biopsy">Biopsy</button><button data-res="pdf">Import PDF…</button><button data-res="open">Open file…</button></div>
-          <label class="row"><input type="checkbox" id="res-show" checked> Show on the body</label>
-          <p class="note">🔒 Read in this tab only. Nothing is uploaded or kept; <a href="#" data-res="save" id="res-save">save to a file</a> to keep them, in a folder that is not synced online.</p>
+          <div class="row btns"><button class="primary" id="res-add-btn" aria-expanded="false" aria-controls="res-add-menu">＋ Add results</button><button data-res="page" id="res-view">View all</button></div>
+          <div class="res-add-menu" id="res-add-menu" hidden>
+            <button data-res="add:blood">Blood or urine tests<small>type them in</small></button>
+            <button data-res="add:biopsy">Biopsy report<small>type it in</small></button>
+            <button data-res="add:dexa">DEXA scan<small>bone density and body fat</small></button>
+            <button data-res="pdf">Read a report's PDF…<small>any of the above</small></button>
+            <button data-res="open">Open a saved file…<small>from an earlier visit</small></button>
+          </div>
+          <label class="chk" id="res-show-row"><input type="checkbox" id="res-show" checked> Colour the body by my results</label>
+          <p class="note lock">🔒 Stays on this device: nothing is uploaded. <span id="res-save"><a href="#" data-res="save">Save to a file</a> to keep them (in a folder that is not synced online).</span></p>
         </section>
 
         <section class="sec" data-sec="systems"><h4>Body systems</h4>
-          <label class="chk"><input type="checkbox" id="sys-all" checked> Select all / deselect all</label>
+          <label class="chk all"><input type="checkbox" id="sys-all" checked> All systems</label>
           <div id="systems"></div>
         </section>
 
@@ -111,12 +119,12 @@
 
     <main class="centre">
       <div class="searchbar">
-        <input id="search" type="search" placeholder="Search the body or ICD-10 — pancreas, left ventricle, I20, angina…" autocomplete="off" enterkeyhint="search" aria-label="Search the body or ICD-10">
+        <input id="search" type="search" placeholder="Search the body or ICD-10" autocomplete="off" enterkeyhint="search" aria-label="Search the body or ICD-10">
         <ul id="results" role="listbox" hidden></ul>
       </div>
       <div class="viewport" id="viewport">
         <canvas id="view" aria-label="3D body. Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move, tap or click a part to name it."></canvas>
-        <div class="scalebar" id="scalebar"><b id="scale-label">20 cm</b><i id="scale-line"></i><small id="scale-note"></small></div>
+        <div class="scalebar" id="scalebar"><b id="scale-label">20 cm</b><i id="scale-line"></i></div>
         <div class="credit-line" id="credit-line"></div>
         <div id="loading" class="loading" hidden><div class="bar"><i></i></div><span>Loading…</span></div>
         <div id="pick-hint" class="pick-hint" hidden></div>
@@ -133,13 +141,12 @@
     <aside class="dock right" id="dock-right" aria-label="Information and structures">
       <div class="dock-title">Information <button class="dock-close mob" data-dock="right" aria-label="Close">✕</button></div>
       <div class="dock-body info" id="info"></div>
-      <div class="tabs"><button class="on" data-tab="structures">Structures</button></div>
       <div class="dock-title sub">Structures</div>
       <div class="structures">
         <input id="tree-filter" type="search" placeholder="Filter structures…" aria-label="Filter structures">
-        <label class="chk"><input type="checkbox" id="tree-all" checked> Select all / deselect all</label>
+        <label class="chk all"><input type="checkbox" id="tree-all" checked> All</label>
         <div id="tree" role="tree"></div>
-        <div class="tree-hint">Tick to show/hide · click to select · double-click to zoom</div>
+        <div class="tree-hint">Tick to show or hide · tap a name to select it</div>
       </div>
     </aside>
 
