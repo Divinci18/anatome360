@@ -37,8 +37,8 @@
  "zanatomy_female": {
   "anatomy": "zanatomy",
   "sex": "female",
-  "parts": 3016,
-  "triangles": 1277106,
-  "bytes": 9161160
+  "parts": 2941,
+  "triangles": 1148271,
+  "bytes": 7893028
  }
 }
